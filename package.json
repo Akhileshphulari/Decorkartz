@@ -1,0 +1,21 @@
+{
+  "name": "decokartz2025",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "cd Decokartz && npm run dev",
+    "build": "cd Decokartz && npm run build",
+    "preview": "cd Decokartz && npm run preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.87.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
+  },
+  "description": "A modern ecommerce platform built with React, TypeScript, Tailwind CSS, and Supabase.",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
