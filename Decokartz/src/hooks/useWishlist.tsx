@@ -35,7 +35,17 @@ export const useWishlist = () => {
 
   const addToWishlist = async (productId: string) => {
     if (!user) {
-      toast({ title: "Please login", description: "Login to add items to wishlist", variant: "destructive" });
+      // Allow adding to wishlist without login - store in localStorage
+      const guestWishlist = JSON.parse(localStorage.getItem('guestWishlist') || '[]');
+      
+      if (guestWishlist.includes(productId)) {
+        toast({ title: "Already in wishlist", description: "This item is already in your wishlist" });
+        return;
+      }
+      
+      guestWishlist.push(productId);
+      localStorage.setItem('guestWishlist', JSON.stringify(guestWishlist));
+      toast({ title: "Added to wishlist", description: "Product added to your wishlist" });
       return;
     }
 

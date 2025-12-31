@@ -77,11 +77,12 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-2xl animate-in fade-in slide-in-from-bottom-8 duration-700">
-        <div className="text-center mb-8 animate-in fade-in slide-in-from-top-4 duration-500">
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">DECOKARTZ</h1>
-          <p className="text-gray-600 mt-2">
+    <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-4">
+      <div className="max-w-md w-full bg-white p-10 rounded-lg shadow-sm border border-neutral-200 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="text-center mb-10">
+          <h1 className="text-3xl font-light tracking-wider text-neutral-800 mb-2">DECOKARTZ</h1>
+          <div className="w-12 h-0.5 bg-neutral-800 mx-auto mb-4"></div>
+          <p className="text-sm text-neutral-600 font-light">
             {isSignUp ? "Create your account" : "Welcome back"}
           </p>
         </div>
@@ -122,15 +123,20 @@ const Login = () => {
             />
           </div>
 
-          <Button type="submit" className="w-full transition-all hover:scale-105 hover:shadow-lg" disabled={loading}>
-            {loading ? "Please wait..." : (isSignUp ? "Sign Up" : "Sign In")}
+          <Button type="submit" className="w-full bg-neutral-900 hover:bg-neutral-800 text-white transition-all mt-2" disabled={loading}>
+            {loading ? (
+              <div className="flex items-center gap-2">
+                <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+                Please wait...
+              </div>
+            ) : (isSignUp ? "Sign Up" : "Sign In")}
           </Button>
         </form>
 
         <div className="mt-6 text-center">
           <button
             onClick={() => setIsSignUp(!isSignUp)}
-            className="text-blue-600 hover:underline transition-all hover:scale-105"
+            className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors"
           >
             {isSignUp
               ? "Already have an account? Sign in"
@@ -139,7 +145,7 @@ const Login = () => {
         </div>
 
         <div className="mt-4 text-center">
-          <Link to="/" className="text-gray-600 hover:underline">
+          <Link to="/" className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors">
             ← Back to Home
           </Link>
         </div>

@@ -189,29 +189,34 @@ const ProductDetail = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <Header />
-      <div className="container mx-auto px-4 py-8">
-        <Button variant="ghost" onClick={() => navigate(-1)} className="mb-6">
+      <div className="container mx-auto px-4 py-12">
+        <Button variant="ghost" onClick={() => navigate(-1)} className="mb-8 hover:bg-neutral-100">
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back
         </Button>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          <div>
+          <div className="bg-neutral-100 rounded-sm overflow-hidden aspect-square">
             <img
-              src={product.image_url || "/placeholder.svg"}
+              src={product.image_url || "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80"}
               alt={product.name}
-              className="w-full h-96 object-cover rounded-lg"
+              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.src = "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80";
+              }}
             />
           </div>
 
           <div className="space-y-6">
             <div>
-              <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
+              <h1 className="text-3xl font-light tracking-wide text-neutral-800 mb-2">{product.name}</h1>
               {product.brand && (
-                <p className="text-muted-foreground">by {product.brand}</p>
+                <p className="text-neutral-500 font-light">by {product.brand}</p>
               )}
+              <div className="w-16 h-0.5 bg-neutral-800 mt-4"></div>
               
               <div className="flex items-center gap-4 mt-4">
                 <div className="flex items-center">
@@ -238,12 +243,12 @@ const ProductDetail = () => {
             </div>
 
             <div>
-              <span className="text-3xl font-bold text-primary">
+              <span className="text-3xl font-light text-neutral-900">
                 ₹{product.price.toLocaleString()}
               </span>
             </div>
 
-            <p className="text-muted-foreground">{product.description}</p>
+            <p className="text-neutral-600 font-light leading-relaxed">{product.description}</p>
 
             <div className="flex items-center gap-4">
               <Select value={quantity.toString()} onValueChange={(value) => setQuantity(Number(value))}>
@@ -260,7 +265,7 @@ const ProductDetail = () => {
               </Select>
 
               <Button
-                className="flex-1"
+                className="flex-1 bg-neutral-900 hover:bg-neutral-800 text-white font-light tracking-wide"
                 onClick={() => addToCart(product.id, quantity)}
                 disabled={product.stock === 0}
               >
@@ -277,29 +282,29 @@ const ProductDetail = () => {
             </div>
 
             <div className="grid grid-cols-3 gap-4 text-center">
-              <div className="flex flex-col items-center p-4 border rounded-lg">
-                <Truck className="h-6 w-6 mb-2 text-primary" />
-                <span className="text-sm font-medium">Free Delivery</span>
-                <span className="text-xs text-muted-foreground">On orders above ₹1000</span>
+              <div className="flex flex-col items-center p-4 border border-neutral-200 rounded-sm bg-neutral-50">
+                <Truck className="h-6 w-6 mb-2 text-neutral-700" />
+                <span className="text-sm font-light">Free Delivery</span>
+                <span className="text-xs text-neutral-500 font-light">On orders above ₹1000</span>
               </div>
-              <div className="flex flex-col items-center p-4 border rounded-lg">
-                <RotateCcw className="h-6 w-6 mb-2 text-primary" />
-                <span className="text-sm font-medium">Easy Returns</span>
-                <span className="text-xs text-muted-foreground">30 day return policy</span>
+              <div className="flex flex-col items-center p-4 border border-neutral-200 rounded-sm bg-neutral-50">
+                <RotateCcw className="h-6 w-6 mb-2 text-neutral-700" />
+                <span className="text-sm font-light">Easy Returns</span>
+                <span className="text-xs text-neutral-500 font-light">30 day return policy</span>
               </div>
-              <div className="flex flex-col items-center p-4 border rounded-lg">
-                <Shield className="h-6 w-6 mb-2 text-primary" />
-                <span className="text-sm font-medium">Secure Payment</span>
-                <span className="text-xs text-muted-foreground">100% secure checkout</span>
+              <div className="flex flex-col items-center p-4 border border-neutral-200 rounded-sm bg-neutral-50">
+                <Shield className="h-6 w-6 mb-2 text-neutral-700" />
+                <span className="text-sm font-light">Secure Payment</span>
+                <span className="text-xs text-neutral-500 font-light">100% secure checkout</span>
               </div>
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <Card>
+          <Card className="border-neutral-200 shadow-sm">
             <CardContent className="p-6">
-              <h3 className="text-xl font-semibold mb-4">Product Details</h3>
+              <h3 className="text-xl font-light tracking-wide text-neutral-800 mb-4">Product Details</h3>
               <div className="space-y-2">
                 <div className="flex justify-between">
                   <span>Category:</span>
@@ -321,9 +326,9 @@ const ProductDetail = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="border-neutral-200 shadow-sm">
             <CardContent className="p-6">
-              <h3 className="text-xl font-semibold mb-4">Write a Review</h3>
+              <h3 className="text-xl font-light tracking-wide text-neutral-800 mb-4">Write a Review</h3>
               <div className="space-y-4">
                 <div>
                   <label className="text-sm font-medium">Rating</label>
@@ -351,7 +356,7 @@ const ProductDetail = () => {
                     onChange={(e) => setNewReview({...newReview, comment: e.target.value})}
                   />
                 </div>
-                <Button onClick={submitReview} disabled={!user}>
+                <Button onClick={submitReview} disabled={!user} className="bg-neutral-900 hover:bg-neutral-800 font-light tracking-wide">
                   Submit Review
                 </Button>
               </div>
@@ -359,9 +364,9 @@ const ProductDetail = () => {
           </Card>
         </div>
 
-        <Card className="mt-8">
+        <Card className="mt-8 border-neutral-200 shadow-sm">
           <CardContent className="p-6">
-            <h3 className="text-xl font-semibold mb-4">Customer Reviews</h3>
+            <h3 className="text-xl font-light tracking-wide text-neutral-800 mb-4">Customer Reviews</h3>
             {reviews.length === 0 ? (
               <p className="text-muted-foreground">No reviews yet. Be the first to review!</p>
             ) : (

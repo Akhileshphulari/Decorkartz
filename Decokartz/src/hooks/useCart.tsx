@@ -57,8 +57,19 @@ export const useCart = () => {
 
   const addToCart = async (productId: string, quantity: number = 1) => {
     if (!user) {
-      toast({ title: "Error", description: "Please login to add items to cart", variant: "destructive" });
-      return false;
+      // Allow adding to cart without login - store in localStorage
+      const guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+      const existingItem = guestCart.find((item: any) => item.product_id === productId);
+      
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        guestCart.push({ product_id: productId, quantity });
+      }
+      
+      localStorage.setItem('guestCart', JSON.stringify(guestCart));
+      toast({ title: "Success", description: "Item added to cart" });
+      return true;
     }
 
     try {

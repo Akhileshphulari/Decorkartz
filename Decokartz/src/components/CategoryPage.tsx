@@ -50,14 +50,16 @@ const CategoryPage = ({ category, title, icon, description }: CategoryPageProps)
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-white">
       <Header />
       
       <main className="container mx-auto px-4 py-8">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold mb-2">{icon} {title}</h1>
-          <p className="text-gray-600">{description}</p>
-          <p className="text-sm text-gray-500 mt-2">{products.length} Products Available</p>
+        <div className="text-center mb-16">
+          <div className="text-5xl mb-4">{icon}</div>
+          <h1 className="text-4xl font-light tracking-wide text-neutral-800 mb-4">{title}</h1>
+          <div className="w-16 h-0.5 bg-neutral-800 mx-auto mb-4"></div>
+          <p className="text-neutral-600 font-light mb-2">{description}</p>
+          <p className="text-sm text-neutral-500 font-light">{products.length} Products Available</p>
         </div>
 
         {loading ? (
@@ -70,22 +72,26 @@ const CategoryPage = ({ category, title, icon, description }: CategoryPageProps)
             {products.map((product, index) => (
               <div 
                 key={product.id} 
-                className="group bg-white border-2 border-gray-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:border-purple-200 transition-all duration-500 hover:-translate-y-3 animate-in fade-in slide-in-from-bottom-4" 
+                className="group bg-white border border-neutral-200 rounded-sm overflow-hidden hover:shadow-lg transition-all duration-300" 
                 style={{ animationDelay: `${index * 50}ms` }}
               >
-                <div className="relative overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 rounded-t-xl cursor-pointer">
-                  <Link to={`/product/${product.id}`} className="block">
+                <div className="relative overflow-hidden bg-neutral-100 cursor-pointer aspect-square">
+                  <Link to={`/product/${product.id}`} className="block h-full">
                     <img 
-                      src={`${product.image_url || "https://images.unsplash.com/photo-1586023492125-27b2c045efd7"}?w=800&q=90&auto=format&fit=crop&sharp=10`}
+                      src={product.image_url || "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80"}
                       alt={product.name} 
-                      className="w-full h-64 object-cover transition-all duration-700 group-hover:scale-125 group-hover:brightness-110 group-hover:saturate-110" 
+                      className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105" 
                       loading="lazy"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src = "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80";
+                      }}
                     />
                   </Link>
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                   
                   <div className="absolute top-3 left-3 flex flex-col gap-2">
-                    <Badge className="bg-orange-500 text-white font-bold shadow-lg">
+                    <Badge className="bg-neutral-900 text-white font-light text-xs">
                       <Zap className="w-3 h-3 mr-1" />Deal
                     </Badge>
                     {product.stock && product.stock <= 5 && product.stock > 0 && (
@@ -97,17 +103,17 @@ const CategoryPage = ({ category, title, icon, description }: CategoryPageProps)
 
                   <button
                     onClick={() => addToWishlist(product.id)}
-                    className={`absolute top-3 right-3 p-2 rounded-full bg-white shadow-lg hover:scale-110 transition-transform ${
-                      isInWishlist(product.id) ? 'text-red-500' : 'text-gray-400'
+                    className={`absolute top-4 right-4 p-2.5 rounded-full bg-white/90 backdrop-blur-sm shadow-md hover:bg-white hover:scale-110 transition-all ${
+                      isInWishlist(product.id) ? 'text-red-500' : 'text-neutral-400'
                     }`}
                   >
-                    <Heart className={`w-5 h-5 ${isInWishlist(product.id) ? 'fill-red-500' : ''}`} />
+                    <Heart className={`w-4 h-4 ${isInWishlist(product.id) ? 'fill-red-500' : ''}`} />
                   </button>
                 </div>
 
                 <div className="p-4">
                   <Link to={`/product/${product.id}`} className="block">
-                    <h3 className="font-semibold text-gray-800 mb-2 line-clamp-2 hover:text-purple-600 transition-colors cursor-pointer">
+                    <h3 className="font-light text-neutral-800 mb-2 line-clamp-2 hover:text-neutral-600 transition-colors cursor-pointer">
                       {product.name}
                     </h3>
                   </Link>
@@ -121,18 +127,18 @@ const CategoryPage = ({ category, title, icon, description }: CategoryPageProps)
                   </div>
 
                   <div className="flex items-baseline gap-2 mb-3">
-                    <span className="text-2xl font-bold text-gray-900">₹{product.price.toLocaleString()}</span>
-                    <span className="text-sm text-gray-400 line-through">₹{(product.price * 1.5).toLocaleString()}</span>
-                    <span className="text-sm font-semibold text-green-600">33% off</span>
+                    <span className="text-xl font-light text-neutral-900">₹{product.price.toLocaleString()}</span>
+                    <span className="text-sm text-neutral-400 line-through font-light">₹{(product.price * 1.5).toLocaleString()}</span>
+                    <span className="text-xs font-light text-green-600">33% off</span>
                   </div>
 
-                  <div className="text-xs text-green-600 font-medium mb-3 flex items-center gap-1">
+                  <div className="text-xs text-green-600 font-light mb-3 flex items-center gap-1">
                     <Truck className="w-3 h-3" />
                     Free Delivery
                   </div>
 
                   <Button 
-                    className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold shadow-xl hover:shadow-2xl transition-all transform hover:scale-105 rounded-xl py-6" 
+                    className="w-full bg-neutral-900 hover:bg-neutral-800 text-white font-light tracking-wide transition-all" 
                     onClick={() => addToCart(product.id)}
                   >
                     <ShoppingCart className="h-5 w-5 mr-2" />
@@ -155,7 +161,7 @@ const CategoryPage = ({ category, title, icon, description }: CategoryPageProps)
       {showScrollTop && (
         <button 
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} 
-          className="fixed bottom-8 right-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transition-all hover:scale-125 z-50 animate-in fade-in hover:rotate-12"
+          className="fixed bottom-8 right-8 bg-neutral-900 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-110 z-50"
         >
           <ArrowUp className="w-6 h-6" />
         </button>

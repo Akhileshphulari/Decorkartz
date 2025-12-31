@@ -20,14 +20,7 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
-      {/* Top Banner */}
-      <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white text-center py-2 text-sm font-medium">
-        <div className="flex items-center justify-center gap-2 animate-pulse">
-          <Sparkles className="w-4 h-4" />
-          <span>🎉 Grand Sale! Up to 70% OFF on All Products | Free Shipping Above ₹1000</span>
-          <Sparkles className="w-4 h-4" />
-        </div>
-      </div>
+      {/* Top Banner - Removed */}
       
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between gap-4">
@@ -76,7 +69,7 @@ const Header = () => {
               </Button>
             </Link>
 
-            {/* Admin Link - Only show if logged in */}
+            {/* Admin Link - Show for all logged in users */}
             {user && user.email === 'akhileshphulari2004@gmail.com' && (
               <Link to="/admin">
                 <Button variant="ghost" className="hidden md:flex items-center gap-2 text-orange-600">
@@ -90,7 +83,9 @@ const Header = () => {
             <Link to={user ? "/account" : "/login"}>
               <Button variant="ghost" className="hidden md:flex items-center gap-2">
                 <User className="h-5 w-5" />
-                <span className="text-sm font-medium">{user ? 'Account' : 'Login'}</span>
+                <span className="text-sm font-medium">
+                  {user ? (user.user_metadata?.full_name || user.email?.split('@')[0] || 'Account') : 'Login'}
+                </span>
               </Button>
             </Link>
 

@@ -206,60 +206,63 @@ const Admin = () => {
   };
 
   return (
-    <div className="container mx-auto p-6">
+    <div className="container mx-auto p-6 min-h-screen bg-neutral-50">
       
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+      <div className="flex justify-between items-center mb-10">
+        <div>
+          <h1 className="text-3xl font-light tracking-wider text-neutral-800">Admin Dashboard</h1>
+          <div className="w-20 h-0.5 bg-neutral-800 mt-2"></div>
+        </div>
         <Button onClick={() => navigate("/users")} variant="outline">
           <UserCog className="w-4 h-4 mr-2" />
           View All Users
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <Card>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <Card className="border-neutral-200 hover:shadow-md transition-all duration-300 bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-green-600" />
+            <CardTitle className="text-sm font-light tracking-wide text-neutral-600">Total Revenue</CardTitle>
+            <ShoppingCart className="h-5 w-5 text-neutral-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">₹{stats.totalRevenue.toLocaleString()}</div>
-            <p className="text-xs text-muted-foreground mt-1">All time earnings</p>
+            <div className="text-2xl font-light text-neutral-900">₹{stats.totalRevenue.toLocaleString()}</div>
+            <p className="text-xs text-neutral-500 mt-1">All time earnings</p>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-neutral-200 hover:shadow-md transition-all duration-300 bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Month Revenue</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-blue-600" />
+            <CardTitle className="text-sm font-light tracking-wide text-neutral-600">Month Revenue</CardTitle>
+            <ShoppingCart className="h-5 w-5 text-neutral-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">₹{stats.monthRevenue.toLocaleString()}</div>
-            <p className="text-xs text-muted-foreground mt-1">Last 30 days</p>
+            <div className="text-2xl font-light text-neutral-900">₹{stats.monthRevenue.toLocaleString()}</div>
+            <p className="text-xs text-neutral-500 mt-1">Last 30 days</p>
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="border-neutral-200 hover:shadow-md transition-all duration-300 bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Orders</CardTitle>
-            <Package className="h-4 w-4 text-purple-600" />
+            <CardTitle className="text-sm font-light tracking-wide text-neutral-600">Total Orders</CardTitle>
+            <Package className="h-5 w-5 text-neutral-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{orders.length}</div>
-            <p className="text-xs text-muted-foreground mt-1">
+            <div className="text-2xl font-light text-neutral-900">{orders.length}</div>
+            <p className="text-xs text-neutral-500 mt-1">
               {stats.pendingOrders} pending • {stats.completedOrders} completed
             </p>
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="border-neutral-200 hover:shadow-md transition-all duration-300 bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Users</CardTitle>
-            <Users className="h-4 w-4 text-orange-600" />
+            <CardTitle className="text-sm font-light tracking-wide text-neutral-600">Total Users</CardTitle>
+            <Users className="h-5 w-5 text-neutral-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{users.length}</div>
-            <p className="text-xs text-muted-foreground mt-1">Registered customers</p>
+            <div className="text-2xl font-light text-neutral-900">{users.length}</div>
+            <p className="text-xs text-neutral-500 mt-1">Registered customers</p>
           </CardContent>
         </Card>
       </div>
@@ -295,11 +298,11 @@ const Admin = () => {
       </div>
 
       <Tabs defaultValue="analytics" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="analytics">Analytics</TabsTrigger>
-          <TabsTrigger value="products">Products ({products.length})</TabsTrigger>
-          <TabsTrigger value="orders">Orders ({orders.length})</TabsTrigger>
-          <TabsTrigger value="users">Users ({users.length})</TabsTrigger>
+        <TabsList className="bg-white border border-neutral-200">
+          <TabsTrigger value="analytics" className="data-[state=active]:bg-neutral-900 data-[state=active]:text-white font-light">Analytics</TabsTrigger>
+          <TabsTrigger value="products" className="data-[state=active]:bg-neutral-900 data-[state=active]:text-white font-light">Products ({products.length})</TabsTrigger>
+          <TabsTrigger value="orders" className="data-[state=active]:bg-neutral-900 data-[state=active]:text-white font-light">Orders ({orders.length})</TabsTrigger>
+          <TabsTrigger value="users" className="data-[state=active]:bg-neutral-900 data-[state=active]:text-white font-light">Users ({users.length})</TabsTrigger>
         </TabsList>
 
         <TabsContent value="analytics">

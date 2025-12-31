@@ -162,15 +162,18 @@ const Cart = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-neutral-50">
       <Header />
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center gap-4 mb-8">
-          <Button variant="ghost" onClick={() => navigate(-1)}>
+      <div className="container mx-auto px-4 py-12 animate-in fade-in duration-500">
+        <div className="flex items-center gap-4 mb-10">
+          <Button variant="ghost" onClick={() => navigate(-1)} className="hover:bg-neutral-100 transition-all">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back
           </Button>
-          <h1 className="text-3xl font-bold">Shopping Cart</h1>
+          <div>
+            <h1 className="text-3xl font-light tracking-wide text-neutral-800">Shopping Cart</h1>
+            <div className="w-16 h-0.5 bg-neutral-800 mt-2"></div>
+          </div>
         </div>
 
         {cartItems.length === 0 ? (
@@ -193,13 +196,17 @@ const Cart = () => {
               </div>
 
               {cartItems.map((item) => (
-                <Card key={item.id}>
+                <Card key={item.id} className="hover:shadow-md transition-all duration-300 border-neutral-200 bg-white">
                   <CardContent className="p-6">
                     <div className="flex gap-4">
                       <img
-                        src={item.products.image_url || "/placeholder.svg"}
+                        src={item.products.image_url || "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&q=80"}
                         alt={item.products.name}
                         className="w-20 h-20 object-cover rounded-md"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=200&q=80";
+                        }}
                       />
                       <div className="flex-1">
                         <h3 className="font-semibold">{item.products.name}</h3>
@@ -216,6 +223,7 @@ const Cart = () => {
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           disabled={item.quantity <= 1 || updating === item.id}
+                          className="hover:bg-neutral-100 border-neutral-300 transition-all"
                         >
                           <Minus className="w-4 h-4" />
                         </Button>
@@ -228,7 +236,7 @@ const Cart = () => {
                               updateQuantity(item.id, newQuantity);
                             }
                           }}
-                          className="w-16 text-center"
+                          className="w-16 text-center font-medium border-neutral-300"
                           min="1"
                           max={item.products.stock}
                         />
@@ -237,16 +245,18 @@ const Cart = () => {
                           size="sm"
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           disabled={item.quantity >= item.products.stock || updating === item.id}
+                          className="hover:bg-neutral-100 border-neutral-300 transition-all"
                         >
                           <Plus className="w-4 h-4" />
                         </Button>
                         <Button
-                          variant="destructive"
+                          variant="ghost"
                           size="sm"
                           onClick={() => removeItem(item.id)}
                           disabled={updating === item.id}
+                          className="hover:bg-red-50 transition-all"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-4 h-4 text-red-600" />
                         </Button>
                       </div>
                     </div>
@@ -261,9 +271,9 @@ const Cart = () => {
             </div>
 
             <div className="lg:col-span-1">
-              <Card className="sticky top-4">
-                <CardHeader>
-                  <CardTitle>Order Summary</CardTitle>
+              <Card className="sticky top-4 border-neutral-200 shadow-sm bg-white">
+                <CardHeader className="border-b border-neutral-200">
+                  <CardTitle className="text-xl font-light tracking-wide text-neutral-800">Order Summary</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex justify-between">
@@ -291,7 +301,7 @@ const Cart = () => {
                   )}
 
                   <Button 
-                    className="w-full" 
+                    className="w-full bg-neutral-900 hover:bg-neutral-800 text-white transition-all" 
                     size="lg"
                     onClick={proceedToCheckout}
                   >

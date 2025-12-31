@@ -263,23 +263,26 @@ const Payment = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-neutral-50">
       <Header />
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex items-center gap-4 mb-8">
-          <Button variant="ghost" onClick={() => navigate('/cart')}>
+      <div className="container mx-auto px-4 py-12 animate-in fade-in duration-500">
+        <div className="flex items-center gap-4 mb-10">
+          <Button variant="ghost" onClick={() => navigate('/cart')} className="hover:bg-neutral-100 transition-all">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Cart
           </Button>
-          <h1 className="text-3xl font-bold">Checkout</h1>
+          <div>
+            <h1 className="text-3xl font-light tracking-wide text-neutral-800">Checkout</h1>
+            <div className="w-16 h-0.5 bg-neutral-800 mt-2"></div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             {/* Shipping Address */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+            <Card className="border-neutral-200 shadow-sm bg-white">
+              <CardHeader className="border-b border-neutral-200">
+                <CardTitle className="flex items-center gap-2 text-neutral-800 font-light tracking-wide">
                   <Truck className="w-5 h-5" />
                   Shipping Address
                 </CardTitle>
@@ -347,9 +350,9 @@ const Payment = () => {
             </Card>
 
             {/* Payment Method */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+            <Card className="border-neutral-200 shadow-sm bg-white">
+              <CardHeader className="border-b border-neutral-200">
+                <CardTitle className="flex items-center gap-2 text-neutral-800 font-light tracking-wide">
                   <CreditCard className="w-5 h-5" />
                   Payment Method
                 </CardTitle>
@@ -431,9 +434,9 @@ const Payment = () => {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <Card className="sticky top-4">
-              <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+            <Card className="sticky top-4 border-neutral-200 shadow-sm bg-white">
+              <CardHeader className="border-b border-neutral-200">
+                <CardTitle className="text-xl font-light tracking-wide text-neutral-800">Order Summary</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
